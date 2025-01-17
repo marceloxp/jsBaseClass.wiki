@@ -1,16 +1,16 @@
-### **Introduction**
+## **Introduction**
 
 The **JsBaseClass** library simplifies handling the `DOMContentLoaded` event by providing a built-in wrapper method called `onDomContentLoaded`. If your class contains this method, it will automatically be triggered when the DOM is fully loaded, eliminating the need to manually add event listeners.
 
 ---
 
-### **How It Works**
+## **How It Works**
 
 When you extend `JsBaseClass` and define the `onDomContentLoaded` method, the library internally listens for the `DOMContentLoaded` event using `document.addEventListener`. Once the DOM is ready, your `onDomContentLoaded` method is executed, allowing you to run initialization code that depends on the DOM being fully loaded.
 
 ---
 
-### **Example Usage**
+## **Example Usage**
 
 Here’s an example of how to use the `onDomContentLoaded` method:
 
@@ -39,7 +39,7 @@ myApp.init();
 
 ---
 
-### **Explanation**
+## **Explanation**
 
 1. **`handle` Method**:
    - This is the main initialization method of your class. It runs as soon as the class is instantiated and `init` is called.
@@ -55,7 +55,7 @@ myApp.init();
 
 ---
 
-### **Output**
+## **Output**
 
 When you run the above code, the following will happen:
 1. The `handle` method logs: `Your code starts here...`.
@@ -64,7 +64,7 @@ When you run the above code, the following will happen:
 
 ---
 
-### **Why Use `onDomContentLoaded`?**
+## **Why Use `onDomContentLoaded`?**
 
 - **Simplicity**: You don’t need to manually add `document.addEventListener('DOMContentLoaded', ...)`.
 - **Readability**: Keeps your code clean and organized by separating DOM-dependent logic into a dedicated method.
@@ -72,7 +72,7 @@ When you run the above code, the following will happen:
 
 ---
 
-### **Advanced Example**
+## **Advanced Example**
 
 Here’s a more advanced example demonstrating how to use `onDomContentLoaded` for DOM manipulation and event binding:
 
@@ -106,7 +106,7 @@ myApp.init();
 
 ---
 
-### **How It Works in Detail**
+## **How It Works in Detail**
 
 1. **Class Initialization**:
    - When `myApp.init()` is called, the `handle` method runs immediately.
@@ -122,7 +122,7 @@ myApp.init();
 
 ---
 
-### **When to Use `onDomContentLoaded`**
+## **When to Use `onDomContentLoaded`**
 
 Use the `onDomContentLoaded` method for any code that:
 - Manipulates the DOM (e.g., adding, removing, or modifying elements).
@@ -131,7 +131,7 @@ Use the `onDomContentLoaded` method for any code that:
 
 ---
 
-### **Comparison with Native JavaScript**
+## **Comparison with Native JavaScript**
 
 Without **JsBaseClass**, you would need to manually listen for the `DOMContentLoaded` event:
 
@@ -153,7 +153,7 @@ async onDomContentLoaded() {
 
 ---
 
-### **Best Practices**
+## **Best Practices**
 
 1. **Separate Concerns**:
    - Use the `handle` method for non-DOM-dependent initialization.
@@ -167,7 +167,7 @@ async onDomContentLoaded() {
 
 ---
 
-### **Example Output in Console**
+## **Example Output in Console**
 
 ```plaintext
 App initialized.
