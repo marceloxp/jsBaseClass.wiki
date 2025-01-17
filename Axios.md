@@ -15,7 +15,7 @@ The JsBaseClass library comes with Axios built-in, making it effortless to handl
 
 ### **Basic Example: GET Request**
 
-Here’s a basic example of how to make a GET request using Axios within a class that extends `JsBaseClass`:
+Here's a basic example of how to make a GET request using Axios within a class that extends `JsBaseClass`:
 
 ```javascript
 class ClassAxios extends JsBaseClass {
@@ -73,6 +73,115 @@ objAxios.init();
 
 ---
 
+### **Managing UI States**
+
+When making HTTP requests, it's important to provide feedback to the user, such as showing a loading indicator during the request and hiding it afterward. This enhances the user experience by visually indicating that a process is in progress.
+
+---
+
+#### **JavaScript Code**
+
+The following example demonstrates how to manage UI states effectively using a loading indicator:
+
+```javascript
+class ClassLoading extends JsBaseClass {
+    showLoading() {
+        // Create and display a loading spinner
+        const loadingSpinner = document.createElement('div');
+        loadingSpinner.id = 'loading-spinner';
+        loadingSpinner.textContent = 'Uploading...';
+        loadingSpinner.style = `
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.75);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+        `;
+        document.body.appendChild(loadingSpinner);
+    }
+
+    hideLoading() {
+        // Remove the loading spinner
+        const loadingSpinner = document.getElementById('loading-spinner');
+        if (loadingSpinner) {
+            loadingSpinner.remove();
+        }
+    }
+
+    async handleRequest() {
+        try {
+            this.showLoading(); // Show loading before making the request
+            const response = await axios.get('https://jsonplaceholder.typicode.com/posts/1');
+            this.console.log(`✅ Request Successful`, response.data);
+        } catch (error) {
+            this.console.error(`🚨 Request Failed: ${error.message}`);
+        } finally {
+            this.hideLoading(); // Hide loading regardless of success or failure
+        }
+    }
+}
+
+// Initialize and trigger the example
+window.objLoading = new ClassLoading();
+objLoading.init();
+objLoading.handleRequest();
+```
+
+---
+
+#### **Key Concepts: Try and Finally**
+
+- **Why Use `try`?**  
+  The `try` block contains the code that may throw an error, such as an HTTP request. If the request succeeds, the code in the `try` block runs as expected.
+
+- **Why Use `finally`?**  
+  The `finally` block is executed after the `try` block, whether the request succeeds or fails (even if an error occurs). This ensures that the loading indicator is always hidden, preventing it from getting stuck on the screen.
+
+---
+
+#### **How It Works**
+
+1. **Before the Request**:  
+   - The `showLoading` method is called to display the loading spinner.
+
+2. **During the Request**:  
+   - The `try` block attempts to make an HTTP request. If the request is successful, the response is logged in the console.
+
+3. **If an Error Occurs**:  
+   - The `catch` block handles the error and logs it for debugging.
+
+4. **After the Request**:  
+   - The `finally` block ensures the `hideLoading` method is called, removing the loading spinner regardless of the outcome.
+
+---
+
+#### **Example Console Output**
+
+**Success Case**:
+```plaintext
+✅ Request Successful { id: 1, title: 'Example Title', ... }
+```
+
+**Error Case**:
+```plaintext
+🚨 Request Failed: Network Error
+```
+
+---
+
+### **Why Managing UI States Is Crucial**
+
+- **Improved User Experience**: Visual feedback reassures users that their actions are being processed.
+- **Error Resilience**: Using `finally` ensures the UI remains consistent, even in failure scenarios.
+
+By following this approach, you can manage loading states efficiently, ensuring a smoother and more professional user experience. 🚀
+
+---
+
 ### **Sending Form Data with POST**
 
 The **JsBaseClass** library simplifies HTTP requests by integrating Axios directly, allowing you to send form data with ease. This section demonstrates how to handle form submissions and send data via a POST request using a straightforward example.
@@ -124,13 +233,13 @@ class ClassAxios extends JsBaseClass {
         };
 
         try {
-            this.console.info(`1️⃣ Before Submit Form`);
+            window.objLoading.showLoading();
             const response = await axios.post('https://jsonplaceholder.typicode.com/posts', formData);
             this.console.log(`✅ Form Submitted`, response.data);
         } catch (error) {
             this.console.log(`🚨 ${error.message}`, error);
         } finally {
-            this.console.log(`2️⃣ After Submit Form`);
+            window.objLoading.hideLoading();
         }
     }
 }
@@ -146,22 +255,12 @@ objAxios.init();
 
 1. **HTML Form**:  
    - The form provides fields for the user to input their `name`, `email`, and `message`.
-   - The form’s `submit` event is captured and managed via JavaScript.
+   - The form's `submit` event is captured and managed via JavaScript.
 
 2. **JavaScript Class**:  
    - The `handle` method binds the form submission event to the `submitForm` method.
    - The `submitForm` method collects the data entered in the form and sends it via an Axios `POST` request.
    - Logs are used to provide a clear flow of the process, including success and error messages.
-
----
-
-#### **Example Console Output**
-
-```plaintext
-1️⃣ Before Submit Form
-✅ Form Submitted { id: 101 }
-2️⃣ After Submit Form
-```
 
 ---
 
@@ -175,77 +274,25 @@ By following this example, you can quickly integrate form submission capabilitie
 
 ---
 
-### **Managing UI States**
-
-When making HTTP requests, it’s important to provide feedback to the user, such as showing a loading indicator. Here’s how to manage UI states effectively:
-
-```javascript
-class ClassAxios extends JsBaseClass {
-    async handle() {
-        await this.getDataWithLoading(); // Fetch data with a loading indicator
-    }
-
-    async getDataWithLoading() {
-        try {
-            // Show loading indicator
-            this.showLoading();
-
-            this.console.info(`1️⃣ Before Get Data`);
-            const response = await axios.get('https://jsonplaceholder.typicode.com/todos/1');
-            this.console.log(`✅ Get Data`, response.data);
-        } catch (error) {
-            this.console.log(`🚨 ${error.message}`, error);
-        } finally {
-            // Hide loading indicator
-            this.hideLoading();
-            this.console.log(`2️⃣ After Get Data`);
-        }
-    }
-
-    showLoading() {
-        // Example: Add a loading spinner to the DOM
-        const loadingSpinner = document.createElement('div');
-        loadingSpinner.id = 'loading-spinner';
-        loadingSpinner.textContent = 'Loading...';
-        document.body.appendChild(loadingSpinner);
-    }
-
-    hideLoading() {
-        // Example: Remove the loading spinner from the DOM
-        const loadingSpinner = document.getElementById('loading-spinner');
-        if (loadingSpinner) {
-            loadingSpinner.remove();
-        }
-    }
-}
-
-// Initialize the example
-window.objAxios = new ClassAxios();
-objAxios.init();
-```
-
----
-
 ### **Advanced Example: Uploading Files**
 
-Here’s how to upload files using Axios:
+Here's how to upload files using Axios:
 
 ```javascript
 class ClassAxios extends JsBaseClass {
     async handle() {
-        await this.uploadFile(); // Upload a file
+        await this.onUploadFile();
     }
 
-    async uploadFile() {
-        const fileInput = document.createElement('input');
-        fileInput.type = 'file';
+    async onUploadFile() {
+        const fileInput = document.getElementById('fileInput');
         fileInput.onchange = async (event) => {
             const file = event.target.files[0];
             const formData = new FormData();
             formData.append('file', file);
 
             try {
-                this.showLoading();
+                window.objLoading.showLoading();
                 this.console.info(`1️⃣ Before Upload File`);
                 const response = await axios.post('https://example.com/upload', formData, {
                     headers: {
@@ -256,27 +303,13 @@ class ClassAxios extends JsBaseClass {
             } catch (error) {
                 this.console.log(`🚨 ${error.message}`, error);
             } finally {
-                this.hideLoading();
+                window.objLoading.hideLoading();
                 this.console.log(`2️⃣ After Upload File`);
             }
         };
 
         // Trigger file selection
         fileInput.click();
-    }
-
-    showLoading() {
-        const loadingSpinner = document.createElement('div');
-        loadingSpinner.id = 'loading-spinner';
-        loadingSpinner.textContent = 'Uploading...';
-        document.body.appendChild(loadingSpinner);
-    }
-
-    hideLoading() {
-        const loadingSpinner = document.getElementById('loading-spinner');
-        if (loadingSpinner) {
-            loadingSpinner.remove();
-        }
     }
 }
 
