@@ -20,6 +20,7 @@ Here's a basic example of how to make a GET request using Axios within a class t
 ```javascript
 class ClassAxios extends JsBaseClass {
     async onDomContentLoaded() {
+        // Ensure the DOM is fully loaded before making the request
         await this.getData(); // Fetch data from a valid API
     }
 
@@ -176,6 +177,7 @@ objLoading.init();
 
 - **Improved User Experience**: Visual feedback reassures users that their actions are being processed.
 - **Error Resilience**: Using `finally` ensures the UI remains consistent, even in failure scenarios.
+- **Professionalism**: A loading indicator prevents users from thinking the application is unresponsive.
 
 By following this approach, you can manage loading states efficiently, ensuring a smoother and more professional user experience. 🚀
 
@@ -218,7 +220,7 @@ class ClassAxios extends JsBaseClass {
         // Bind the form submission event
         const form = document.getElementById('contactForm');
         form.addEventListener('submit', async (event) => {
-            event.preventDefault(); // Prevent the default form submission
+            event.preventDefault(); // Prevent the default form submission (page reload)
             await this.submitForm(); // Submit form data
         });
     }
@@ -265,7 +267,7 @@ objAxios.init();
 
 ## **Advanced Example: Uploading Files**
 
-Here's how to upload files using Axios:
+Here's how to upload files using Axios. This example uses `FormData` to handle file uploads, which is essential for sending binary data like images or documents.
 
 ```javascript
 class ClassAxios extends JsBaseClass {
@@ -278,14 +280,14 @@ class ClassAxios extends JsBaseClass {
         fileInput.onchange = async (event) => {
             const file = event.target.files[0];
             const formData = new FormData();
-            formData.append('file', file);
+            formData.append('file', file); // Add the file to the FormData object
 
             try {
                 window.objLoading.showLoading();
                 this.console.info(`1️⃣ Before Upload File`);
                 const response = await axios.post('https://example.com/upload', formData, {
                     headers: {
-                        'Content-Type': 'multipart/form-data',
+                        'Content-Type': 'multipart/form-data', // Required for file uploads
                     },
                 });
                 this.console.log(`✅ File Uploaded`, response.data);
@@ -323,6 +325,10 @@ objAxios.init();
 
 4. **UI Feedback**:
    - Provide clear feedback to the user, such as success messages or error alerts.
+
+5. **Form Validation**:  
+   - Validate form data before sending it to the server to reduce unnecessary requests and improve user experience.
+   - Use HTML5 validation attributes (e.g., `required`, `type="email"`) or custom JavaScript validation logic.
 
 ---
 
