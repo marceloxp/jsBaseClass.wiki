@@ -25,7 +25,7 @@ const app = new MyApp();
 app.init();
 ```
 
-### Example Output
+#### Output
 ![screenshot-1000](https://raw.githubusercontent.com/marceloxp/jsBaseClass/refs/heads/main/images/wiki/screenshot-1000.png)
 
 ## Methods
@@ -63,12 +63,12 @@ const app = new MyApp();
 app.init();
 ```
 
-#### Example Output
+#### Output
 ![screenshot-1010](https://raw.githubusercontent.com/marceloxp/jsBaseClass/refs/heads/main/images/wiki/screenshot-1010.png)
 
 ---
 
-### Example with Multiple Classes
+### Multiple Classes
 When multiple classes are used, each class name is displayed in a unique color:
 
 ```javascript
@@ -92,5 +92,5 @@ const classB = new ClassB();
 classB.init();
 ```
 
-#### Example Output
+#### Output
 ![screenshot-1020](https://raw.githubusercontent.com/marceloxp/jsBaseClass/refs/heads/main/images/wiki/screenshot-1020.png)
