@@ -25,7 +25,7 @@ const app = new MyApp();
 app.init();
 ```
 
-#### Output
+### Output
 ![screenshot-1000](https://raw.githubusercontent.com/marceloxp/jsBaseClass/refs/heads/main/images/wiki/screenshot-1000.png)
 
 ## Methods
