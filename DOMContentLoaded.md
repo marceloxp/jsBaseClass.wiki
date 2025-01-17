@@ -1,4 +1,4 @@
-## **Introduction**
+### **Introduction**
 
 The **JsBaseClass** library simplifies handling the `DOMContentLoaded` event by providing a built-in wrapper method called `onDomContentLoaded`. If your class contains this method, it will automatically be triggered when the DOM is fully loaded, eliminating the need to manually add event listeners.
 
