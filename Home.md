@@ -41,7 +41,7 @@ By separating initialization logic (`handle`) from DOM-dependent logic (`onDomCo
 
 ---
 
-## **2. Example with Local Class Properties**
+## **2. Local Class Properties**
 
 In this example, we expand the basic usage to include local class properties. These properties can be used to store data or state specific to the class instance.
 
