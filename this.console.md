@@ -68,7 +68,7 @@ app.init();
 
 ---
 
-## Example with Multiple Classes
+### Example with Multiple Classes
 When multiple classes are used, each class name is displayed in a unique color:
 
 ```javascript
@@ -92,5 +92,5 @@ const classB = new ClassB();
 classB.init();
 ```
 
-## Example Output with Multiple Classes
+### Example Output
 ![screenshot-1020](https://raw.githubusercontent.com/marceloxp/jsBaseClass/refs/heads/main/images/wiki/screenshot-1020.png)
