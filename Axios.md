@@ -1,10 +1,10 @@
-## **Axios Integration with JsBaseClass**
+## **Introduction**
 
 The JsBaseClass library comes with Axios built-in, making it effortless to handle HTTP requests without the need for additional setup. Axios, a widely-used HTTP client, is seamlessly integrated into JsBaseClass, allowing you to focus on writing clean and efficient code. This page provides a comprehensive guide and practical examples to help you handle common scenarios, such as making GET/POST requests, sending form data, and managing UI states like loading indicators.
 
 ---
 
-### **Why Use Axios with JsBaseClass?**
+## **Why Use Axios with JsBaseClass?**
 
 - **Simplified HTTP Requests**: Axios provides a clean and intuitive API for making HTTP requests.
 - **Error Handling**: Built-in support for handling errors gracefully.
@@ -13,7 +13,7 @@ The JsBaseClass library comes with Axios built-in, making it effortless to handl
 
 ---
 
-### **Basic Example: GET Request**
+## **Basic Example: GET Request**
 
 Here's a basic example of how to make a GET request using Axios within a class that extends `JsBaseClass`:
 
@@ -43,7 +43,7 @@ objAxios.init();
 
 ---
 
-### **Handling Errors**
+## **Handling Errors**
 
 Axios makes it easy to handle errors, such as network issues or invalid responses:
 
@@ -73,13 +73,13 @@ objAxios.init();
 
 ---
 
-### **Managing UI States**
+## **Managing UI States**
 
 When making HTTP requests, it's important to provide feedback to the user, such as showing a loading indicator during the request and hiding it afterward. This enhances the user experience by visually indicating that a process is in progress.
 
 ---
 
-#### **JavaScript Code**
+### **JavaScript Code**
 
 The following example demonstrates how to manage UI states effectively using a loading indicator:
 
@@ -133,7 +133,7 @@ objLoading.handleRequest();
 
 ---
 
-#### **Key Concepts: Try and Finally**
+### **Key Concepts: Try and Finally**
 
 - **Why Use `try`?**  
   The `try` block contains the code that may throw an error, such as an HTTP request. If the request succeeds, the code in the `try` block runs as expected.
@@ -143,7 +143,7 @@ objLoading.handleRequest();
 
 ---
 
-#### **How It Works**
+### **How It Works**
 
 1. **Before the Request**:  
    - The `showLoading` method is called to display the loading spinner.
@@ -159,7 +159,7 @@ objLoading.handleRequest();
 
 ---
 
-#### **Example Console Output**
+### **Example Console Output**
 
 **Success Case**:
 ```plaintext
@@ -173,7 +173,7 @@ objLoading.handleRequest();
 
 ---
 
-### **Why Managing UI States Is Crucial**
+## **Why Managing UI States Is Crucial**
 
 - **Improved User Experience**: Visual feedback reassures users that their actions are being processed.
 - **Error Resilience**: Using `finally` ensures the UI remains consistent, even in failure scenarios.
@@ -182,13 +182,13 @@ By following this approach, you can manage loading states efficiently, ensuring 
 
 ---
 
-### **Sending Form Data with POST**
+## **Sending Form Data with POST**
 
 The **JsBaseClass** library simplifies HTTP requests by integrating Axios directly, allowing you to send form data with ease. This section demonstrates how to handle form submissions and send data via a POST request using a straightforward example.
 
 ---
 
-#### **HTML Form**
+### **HTML Form**
 
 Start by creating a simple HTML form for collecting user data:
 
@@ -209,7 +209,7 @@ Start by creating a simple HTML form for collecting user data:
 
 ---
 
-#### **JavaScript Code**
+### **JavaScript Code**
 
 The following JavaScript class demonstrates how to handle the form submission and send data using the `POST` method:
 
@@ -251,7 +251,7 @@ objAxios.init();
 
 ---
 
-#### **How It Works**
+### **How It Works**
 
 1. **HTML Form**:  
    - The form provides fields for the user to input their `name`, `email`, and `message`.
@@ -264,7 +264,7 @@ objAxios.init();
 
 ---
 
-#### **Why Use JsBaseClass with Axios?**
+### **Why Use JsBaseClass with Axios?**
 
 - **Built-in Axios Integration**: No additional configuration needed.
 - **Error Handling**: Effortlessly manage errors with `try...catch`.
@@ -274,7 +274,7 @@ By following this example, you can quickly integrate form submission capabilitie
 
 ---
 
-### **Advanced Example: Uploading Files**
+## **Advanced Example: Uploading Files**
 
 Here's how to upload files using Axios:
 
@@ -320,7 +320,7 @@ objAxios.init();
 
 ---
 
-### **Key Concepts**
+## **Key Concepts**
 
 1. **Loading Indicators**:
    - Always show a loading indicator when making asynchronous requests.
@@ -337,7 +337,7 @@ objAxios.init();
 
 ---
 
-### **Example Output in Console**
+## **Example Output in Console**
 
 ```plaintext
 1️⃣ Before Get Data
@@ -347,7 +347,7 @@ objAxios.init();
 
 ---
 
-### **Best Practices**
+## **Best Practices**
 
 1. **Modular Code**:
    - Separate HTTP request logic into methods for reusability and clarity.
