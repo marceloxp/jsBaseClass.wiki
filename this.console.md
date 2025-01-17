@@ -25,7 +25,7 @@ const app = new MyApp();
 app.init();
 ```
 
-## Example Output in Console
+### Example Output
 ![screenshot-1000](https://raw.githubusercontent.com/marceloxp/jsBaseClass/refs/heads/main/images/wiki/screenshot-1000.png)
 
 ## Methods
@@ -35,14 +35,16 @@ app.init();
 - **`error(message, ...args)`**: Logs an error message.
 - **`trace(message, ...args)`**: Logs a trace message (useful for debugging).
 
-## Notes
+### Notes
 - The class name is automatically prepended to each log message and displayed in a unique color.
 - If no color is assigned to a class, a random color is automatically generated.
 - The `this.console` object is designed to be a drop-in replacement for the native `console`, so you can use it in the same way.
 
 ---
 
-## Advanced Usage: Customizing Class Colors
+## Advanced Usage
+
+### Customizing Class Colors
 You can manually set a color for a specific class using the `setColor` method:
 
 ```javascript
@@ -61,7 +63,7 @@ const app = new MyApp();
 app.init();
 ```
 
-## Example Output with Custom Class Color
+### Example Output
 ![screenshot-1010](https://raw.githubusercontent.com/marceloxp/jsBaseClass/refs/heads/main/images/wiki/screenshot-1010.png)
 
 ---
