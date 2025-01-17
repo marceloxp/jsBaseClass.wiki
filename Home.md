@@ -52,29 +52,17 @@ class MyApp extends JsBaseClass {
         super();
         // Define local properties
         this.counter = 0;
-        this.user = {
-            name: 'MarceloXP',
-            role: 'Developer',
-        };
     }
 
     async handle() {
         // Access and modify local properties
         this.console.log(`Initial Counter: ${this.counter}`);
         this.incrementCounter();
-
-        this.console.log(`User Info: ${this.user.name} (${this.user.role})`);
-        this.updateUserRole('Admin');
     }
 
     incrementCounter() {
         this.counter += 1;
         this.console.log(`Counter incremented to: ${this.counter}`);
-    }
-
-    updateUserRole(newRole) {
-        this.user.role = newRole;
-        this.console.log(`User role updated to: ${this.user.role}`);
     }
 }
 
@@ -84,8 +72,8 @@ myApp.init();
 ```
 
 ### **Explanation**
-- **Local Properties**: The `counter` and `user` properties are defined in the constructor and can be accessed throughout the class.
-- **Methods**: The `incrementCounter` and `updateUserRole` methods demonstrate how to modify local properties.
+- **Local Properties**: The `counter` property are defined in the constructor and can be accessed throughout the class.
+- **Methods**: The `incrementCounter` method demonstrate how to modify local properties.
 - **Logging**: The `this.console` object is used to log property values and track changes.
 
 ---
@@ -97,8 +85,6 @@ For the second example, the console output will look like this:
 ```plaintext
 Initial Counter: 0
 Counter incremented to: 1
-User Info: MarceloXP (Developer)
-User role updated to: Admin
 ```
 
 ---
