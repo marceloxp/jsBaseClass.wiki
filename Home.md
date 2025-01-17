@@ -111,4 +111,72 @@ User role updated to: Admin
 
 ---
 
+## **3. Example with Instance Variables**
+
+In this example, we demonstrate how to pass an instance variable (e.g., an API key) when creating a new instance of the class. This allows you to initialize the class with specific data or configurations.
+
+### **JavaScript**
+```javascript
+class MyApp extends JsBaseClass {
+    constructor(apiKey) {
+        super();
+        // Store the API key as a local property
+        this.apiKey = apiKey;
+    }
+
+    async handle() {
+        // Use the API key in your initialization logic
+        this.console.log(`API Key: ${this.apiKey}`);
+
+        // Example: Make an API request using the key
+        await this.fetchData();
+    }
+
+    async fetchData() {
+        try {
+            this.console.info('Fetching data...');
+            const response = await axios.get('https://api.example.com/data', {
+                headers: {
+                    Authorization: `Bearer ${this.apiKey}`, // Use the API key in the request
+                },
+            });
+            this.console.log('Data fetched:', response.data);
+        } catch (error) {
+            this.console.error('Error fetching data:', error);
+        }
+    }
+}
+
+// Initialize the app with an API key
+window.myApp = new MyApp('your_api_key_here');
+myApp.init();
+```
+
+### **Explanation**
+- **Instance Variable (`apiKey`)**: The `apiKey` is passed to the constructor when the class is instantiated. This allows you to configure the class with specific data (e.g., an API key) at runtime.
+- **Usage in Methods**: The `apiKey` is stored as a local property (`this.apiKey`) and can be used throughout the class, such as in the `fetchData` method to authenticate API requests.
+- **Initialization**: The class is instantiated with `window.myApp = new MyApp('your_api_key_here');`, passing the API key as an argument.
+
+---
+
+### **Output in Console**
+
+For this example, the console output will look like this:
+
+```plaintext
+API Key: your_api_key_here
+Fetching data...
+Data fetched: { ... }
+```
+
+---
+
+### **Why Use Instance Variables?**
+
+- **Flexibility**: Instance variables allow you to configure the class with specific data or settings when it’s created.
+- **Encapsulation**: By passing data through the constructor, you keep the class self-contained and avoid relying on global variables.
+- **Reusability**: The same class can be reused with different configurations by passing different values to the constructor.
+
+---
+
 Start building smarter and more efficient JavaScript applications with **JsBaseClass**! 🚀
