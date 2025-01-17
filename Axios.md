@@ -4,7 +4,7 @@ The JsBaseClass library comes with Axios built-in, making it effortless to handl
 
 ---
 
-## **Why Use Axios with JsBaseClass?**
+### **Why Use Axios with JsBaseClass?**
 
 - **Simplified HTTP Requests**: Axios provides a clean and intuitive API for making HTTP requests.
 - **Error Handling**: Built-in support for handling errors gracefully.
@@ -19,7 +19,7 @@ Here's a basic example of how to make a GET request using Axios within a class t
 
 ```javascript
 class ClassAxios extends JsBaseClass {
-    async handle() {
+    async onDomContentLoaded() {
         await this.getData(); // Fetch data from a valid API
     }
 
@@ -49,7 +49,7 @@ Axios makes it easy to handle errors, such as network issues or invalid response
 
 ```javascript
 class ClassAxios extends JsBaseClass {
-    async handle() {
+    async onDomContentLoaded() {
         await this.getNonExistsData(); // Attempt to fetch data from a non-existent API
     }
 
@@ -112,7 +112,7 @@ class ClassLoading extends JsBaseClass {
         }
     }
 
-    async handleRequest() {
+    async onDomContentLoaded() {
         try {
             this.showLoading(); // Show loading before making the request
             const response = await axios.get('https://jsonplaceholder.typicode.com/posts/1');
@@ -128,7 +128,6 @@ class ClassLoading extends JsBaseClass {
 // Initialize and trigger the example
 window.objLoading = new ClassLoading();
 objLoading.init();
-objLoading.handleRequest();
 ```
 
 ---
@@ -215,7 +214,7 @@ The following JavaScript class demonstrates how to handle the form submission an
 
 ```javascript
 class ClassAxios extends JsBaseClass {
-    async handle() {
+    async onDomContentLoaded() {
         // Bind the form submission event
         const form = document.getElementById('contactForm');
         form.addEventListener('submit', async (event) => {
@@ -264,23 +263,13 @@ objAxios.init();
 
 ---
 
-### **Why Use JsBaseClass with Axios?**
-
-- **Built-in Axios Integration**: No additional configuration needed.
-- **Error Handling**: Effortlessly manage errors with `try...catch`.
-- **Flexible and Reusable**: This approach can be applied to any form with minimal adjustments.
-
-By following this example, you can quickly integrate form submission capabilities into your application with less boilerplate code and maximum efficiency. 🚀
-
----
-
 ## **Advanced Example: Uploading Files**
 
 Here's how to upload files using Axios:
 
 ```javascript
 class ClassAxios extends JsBaseClass {
-    async handle() {
+    async onDomContentLoaded() {
         await this.onUploadFile();
     }
 
