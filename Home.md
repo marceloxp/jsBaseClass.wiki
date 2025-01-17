@@ -8,7 +8,7 @@ The **JsBaseClass** library is designed to simplify JavaScript development by pr
 
 Here’s the most basic example of using **JsBaseClass**. This example initializes the class and logs a message to the console.
 
-#### **JavaScript**
+### **JavaScript**
 ```javascript
 class MyApp extends JsBaseClass {
     async handle() {
@@ -26,7 +26,7 @@ window.myApp = new MyApp();
 myApp.init();
 ```
 
-#### **Explanation**
+### **Explanation**
 - **`handle` Method**: This is the main entry point for your class. It runs as soon as the class is instantiated and `init` is called. Use this method for initialization code that doesn’t depend on the DOM being fully loaded.
   
 - **`onDomContentLoaded` Method**: This method is automatically triggered when the `DOMContentLoaded` event fires, meaning the DOM is fully loaded and ready for manipulation. Use this method for code that depends on the DOM, such as selecting elements or binding events.
@@ -41,11 +41,11 @@ By separating initialization logic (`handle`) from DOM-dependent logic (`onDomCo
 
 ---
 
-### **2. Example with Local Class Properties**
+## **2. Example with Local Class Properties**
 
 In this example, we expand the basic usage to include local class properties. These properties can be used to store data or state specific to the class instance.
 
-#### **JavaScript**
+### **JavaScript**
 ```javascript
 class MyApp extends JsBaseClass {
     constructor() {
@@ -83,7 +83,7 @@ window.myApp = new MyApp();
 myApp.init();
 ```
 
-#### **Explanation**
+### **Explanation**
 - **Local Properties**: The `counter` and `user` properties are defined in the constructor and can be accessed throughout the class.
 - **Methods**: The `incrementCounter` and `updateUserRole` methods demonstrate how to modify local properties.
 - **Logging**: The `this.console` object is used to log property values and track changes.
