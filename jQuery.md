@@ -89,6 +89,52 @@ objJQuery.init();
 
 ---
 
+### **Get Custom Data from Element**
+
+Here’s how to retrieve custom data attributes from elements and handle their click events:
+
+#### **HTML**
+```html
+<div class="product" data-product-id="101" data-product-name="Laptop">
+    <p>Product: Laptop</p>
+    <button class="viewDetails">View Details</button>
+</div>
+
+<div class="product" data-product-id="102" data-product-name="Smartphone">
+    <p>Product: Smartphone</p>
+    <button class="viewDetails">View Details</button>
+</div>
+```
+
+#### **JavaScript**
+```javascript
+class ClassJQuery extends JsBaseClass {
+    async onDomContentLoaded() {
+        // Bind a click event to buttons with the class "viewDetails"
+        $('.viewDetails').on('click', (event) => this.handleProductClick(event));
+    }
+
+    handleProductClick(event) {
+        // Get the closest parent element with the class "product"
+        const productElement = $(event.target).closest('.product');
+
+        // Retrieve custom data attributes
+        const productId = productElement.data('product-id');
+        const productName = productElement.data('product-name');
+
+        // Display the product details
+        this.console.log(`Product ID: ${productId}, Product Name: ${productName}`);
+        alert(`Product Details:\nID: ${productId}\nName: ${productName}`);
+    }
+}
+
+// Initialize the example
+window.objJQuery = new ClassJQuery();
+objJQuery.init();
+```
+
+---
+
 ### **Dynamic DOM Updates**
 
 Here’s how to dynamically update the DOM using jQuery:
