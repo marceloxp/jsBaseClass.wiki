@@ -359,3 +359,104 @@ objAxios.init();
 ---
 
 With these examples and concepts, you can efficiently handle HTTP requests, manage UI states, and provide a seamless user experience using **JsBaseClass** and **Axios**. 🚀
+
+---
+
+## **Using Custom Headers with Axios**
+
+Custom headers are often required to interact with APIs that require authentication or other specific metadata. Below is an example of how to use Axios to send a `POST` request with custom headers, replicating the following `cURL` request:
+
+```bash
+curl "https://api.groq.com/openai/v1/chat/completions" \
+  -X POST \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer ${GROQ_API_KEY}" \
+  -d '{
+         "messages": [
+           {
+             "role": "system",
+             "content": "You are a front-end javascript expert."
+           },
+           {
+             "role": "user",
+             "content": "crie uma função para converter uma string em um slug."
+           }
+         ],
+         "model": "llama-3.3-70b-versatile",
+         "temperature": 1,
+         "max_completion_tokens": 1024,
+         "top_p": 1,
+         "stream": true,
+         "stop": null
+       }'
+```
+
+### **Code Example**
+Below is the equivalent implementation in JavaScript using Axios with the `ClassGroq` structure:
+
+```javascript
+class ClassGroq extends JsBaseClass {
+    constructor(groqApiKey) {
+        super();
+        this.groqApiKey = groqApiKey;
+    }
+    
+    async onDomContentLoaded() {
+        // Ensure the DOM is fully loaded before making the request
+        await this.askToGroqAi();
+    }
+
+    async askToGroqAi() {
+        try {
+            this.console.info(`🚀 Sending Custom Request`);
+
+            const url = "https://api.groq.com/openai/v1/chat/completions";
+            const headers = {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${this.groqApiKey}`,
+            };
+            const data = {
+                messages: [
+                    { role: "system", content: "You are a front-end javascript expert." },
+                    { role: "user", content: "Create a function to convert a string to a slug." },
+                ],
+                model: "llama-3.3-70b-versatile",
+                temperature: 1,
+                max_completion_tokens: 1024,
+                top_p: 1,
+                stream: true,
+                stop: null,
+            };
+
+            const response = await axios.post(url, data, { headers });
+            this.console.log(`✅ Response Data:`, response.data);
+        } catch (error) {
+            this.console.error(`🚨 Error: ${error.message}`, error);
+        } finally {
+            this.console.info(`🏁 Request Completed`);
+        }
+    }
+}
+
+// Initialize the example
+window.objGroq = new ClassGroq("GROQ_API_KEY"); // Replace GROQ_API_KEY with your actual key
+objGroq.init();
+```
+
+### **Explanation**
+1. **Headers**:
+   - Custom headers are passed as an object in the `headers` field of the `axios.post` method.
+   - In this case:
+     - `Content-Type`: Specifies that the body of the request is JSON.
+     - `Authorization`: Passes the Bearer token (`GROQ_API_KEY`) required for authentication.
+
+2. **Payload**:
+   - The `data` object mirrors the JSON payload in the `cURL` command.
+   - It contains the `messages` array, `model` information, and additional parameters like `temperature`, `max_completion_tokens`, etc.
+
+3. **Error Handling**:
+   - The `try...catch...finally` block ensures any errors during the request are logged and that post-request logic is always executed.
+
+---
+
+This approach ensures a seamless and modular way to integrate API calls with custom headers into your projects.
