@@ -1,9 +1,7 @@
-## **this.browser**
-
-### Overview
+## Overview
 The `this.browser` property provides basic information about the user's browser, including its name and version. This is useful for handling browser-specific logic in your application, such as applying workarounds for specific browsers or logging browser details for analytics.
 
-### Example Output
+## Example Output
 ```json
 {
     "name": "Chrome",
@@ -12,12 +10,12 @@ The `this.browser` property provides basic information about the user's browser,
 }
 ```
 
-### Key Properties
+## Key Properties
 - **name**: The name of the browser (e.g., Chrome, Firefox, Safari).
 - **version**: The full version of the browser (e.g., `130.0.0.0`).
 - **major**: The major version of the browser (e.g., `130`).
 
-### Usage
+## Usage
 To access the browser information, simply use `this.browser` in your class:
 
 ```javascript
@@ -42,5 +40,5 @@ const app = new MyApp();
 app.init();
 ```
 
-### Notes
+## Notes
 - The browser detection is powered by the [my-ua-parser](https://github.com/mcollina/my-ua-parser) library, which ensures accurate and up-to-date results.
