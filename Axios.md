@@ -172,7 +172,7 @@ objLoading.init();
 
 ---
 
-## **Why Managing UI States Is Crucial**
+### **Why Managing UI States Is Crucial**
 
 - **Improved User Experience**: Visual feedback reassures users that their actions are being processed.
 - **Error Resilience**: Using `finally` ensures the UI remains consistent, even in failure scenarios.
@@ -309,7 +309,7 @@ objAxios.init();
 
 ---
 
-## **Key Concepts**
+### **Key Concepts**
 
 1. **Loading Indicators**:
    - Always show a loading indicator when making asynchronous requests.
@@ -326,7 +326,7 @@ objAxios.init();
 
 ---
 
-## **Example Output in Console**
+### **Example Output in Console**
 
 ```plaintext
 1️⃣ Before Get Data
@@ -336,7 +336,7 @@ objAxios.init();
 
 ---
 
-## **Best Practices**
+### **Best Practices**
 
 1. **Modular Code**:
    - Separate HTTP request logic into methods for reusability and clarity.
