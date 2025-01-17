@@ -4,7 +4,7 @@ The **JsBaseClass** library seamlessly integrates with **jQuery**, one of the mo
 
 ---
 
-### **Why Use jQuery with JsBaseClass?**
+## **Why Use jQuery with JsBaseClass?**
 
 - **Simplified DOM Manipulation**: jQuery makes it easy to select and manipulate DOM elements.
 - **Event Handling**: Easily bind events like `click`, `submit`, and more.
@@ -13,16 +13,16 @@ The **JsBaseClass** library seamlessly integrates with **jQuery**, one of the mo
 
 ---
 
-### **Basic Example: Button Click Event**
+## **Basic Example: Button Click Event**
 
 Here’s how to handle a button click using jQuery within a class that extends `JsBaseClass`:
 
-#### **HTML**
+### **HTML**
 ```html
 <button id="myButton">Click Me</button>
 ```
 
-#### **JavaScript**
+### **JavaScript**
 ```javascript
 class ClassJQuery extends JsBaseClass {
     async onDomContentLoaded() {
@@ -43,11 +43,11 @@ objJQuery.init();
 
 ---
 
-### **Handling Form Submissions**
+## **Handling Form Submissions**
 
 Here’s how to handle form submissions using jQuery:
 
-#### **HTML**
+### **HTML**
 ```html
 <form id="myForm">
     <label for="name">Name:</label>
@@ -60,7 +60,7 @@ Here’s how to handle form submissions using jQuery:
 </form>
 ```
 
-#### **JavaScript**
+### **JavaScript**
 ```javascript
 class ClassJQuery extends JsBaseClass {
     async onDomContentLoaded() {
@@ -89,11 +89,11 @@ objJQuery.init();
 
 ---
 
-### **Get Custom Data from Element**
+## **Get Custom Data from Element**
 
 Here’s how to retrieve custom data attributes from elements and handle their click events:
 
-#### **HTML**
+### **HTML**
 ```html
 <div class="product" data-product-id="101" data-product-name="Laptop">
     <p>Product: Laptop</p>
@@ -106,7 +106,7 @@ Here’s how to retrieve custom data attributes from elements and handle their c
 </div>
 ```
 
-#### **JavaScript**
+### **JavaScript**
 ```javascript
 class ClassJQuery extends JsBaseClass {
     async onDomContentLoaded() {
@@ -135,11 +135,11 @@ objJQuery.init();
 
 ---
 
-### **Dynamic DOM Updates**
+## **Dynamic DOM Updates**
 
 Here’s how to dynamically update the DOM using jQuery:
 
-#### **HTML**
+### **HTML**
 ```html
 <div id="content">
     <p>Initial content</p>
@@ -147,7 +147,7 @@ Here’s how to dynamically update the DOM using jQuery:
 <button id="updateContent">Update Content</button>
 ```
 
-#### **JavaScript**
+### **JavaScript**
 ```javascript
 class ClassJQuery extends JsBaseClass {
     async onDomContentLoaded() {
@@ -169,11 +169,11 @@ objJQuery.init();
 
 ---
 
-### **AJAX Requests with jQuery**
+## **AJAX Requests with jQuery**
 
 Here’s how to make an AJAX request using jQuery:
 
-#### **JavaScript**
+### **JavaScript**
 ```javascript
 class ClassJQuery extends JsBaseClass {
     async onDomContentLoaded() {
@@ -202,11 +202,11 @@ objJQuery.init();
 
 ---
 
-### **Advanced Example: Toggle Visibility**
+## **Advanced Example: Toggle Visibility**
 
 Here’s how to toggle the visibility of an element using jQuery:
 
-#### **HTML**
+### **HTML**
 ```html
 <button id="toggleButton">Toggle Visibility</button>
 <div id="toggleContent" style="display: none;">
@@ -214,7 +214,7 @@ Here’s how to toggle the visibility of an element using jQuery:
 </div>
 ```
 
-#### **JavaScript**
+### **JavaScript**
 ```javascript
 class ClassJQuery extends JsBaseClass {
     async onDomContentLoaded() {
@@ -236,18 +236,18 @@ objJQuery.init();
 
 ---
 
-### **Additional Examples**
+## **Additional Examples**
 
-#### **1. Animations with jQuery**
+### **1. Animations with jQuery**
 Here’s how to animate an element using jQuery:
 
-##### **HTML**
+#### **HTML**
 ```html
 <div id="animatedBox" style="width: 100px; height: 100px; background: red;"></div>
 <button id="animateButton">Animate Box</button>
 ```
 
-##### **JavaScript**
+#### **JavaScript**
 ```javascript
 class ClassJQuery extends JsBaseClass {
     async onDomContentLoaded() {
@@ -269,10 +269,10 @@ objJQuery.init();
 
 ---
 
-#### **2. Event Delegation**
+### **2. Event Delegation**
 Here’s how to use event delegation to handle events for dynamically added elements:
 
-##### **HTML**
+#### **HTML**
 ```html
 <ul id="myList">
     <li>Item 1</li>
@@ -281,7 +281,7 @@ Here’s how to use event delegation to handle events for dynamically added elem
 <button id="addItem">Add Item</button>
 ```
 
-##### **JavaScript**
+#### **JavaScript**
 ```javascript
 class ClassJQuery extends JsBaseClass {
     async onDomContentLoaded() {
@@ -311,7 +311,7 @@ objJQuery.init();
 
 ---
 
-### **Best Practices**
+## **Best Practices**
 
 1. **Event Delegation**: Use event delegation for dynamically added elements to avoid binding multiple event listeners.
 2. **Chaining**: Take advantage of jQuery's chaining capabilities for cleaner code.
