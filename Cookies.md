@@ -1,5 +1,6 @@
-### **Introduction**
-The **JsBaseClass** library provides built-in methods to manage cookies using the **js-cookie** library. Below, you'll find a comprehensive guide with multiple examples to help you set, get, and remove cookies, including advanced options like `expires`, `domain`, `path`, and more.
+## **Cookies**
+
+The **JsBaseClass** library provides built-in methods to manage cookies using the **js-cookie** library. Below, you'll find a comprehensive guide with multiple examples to help you set, get, and remove cookies, including advanced options like `expires`, `domain`, `path`, and more. Additionally, the library includes helper methods for working with JSON data in cookies, making it easier to store and retrieve complex objects.
 
 ---
 
@@ -108,13 +109,12 @@ class ClassCookies extends JsBaseClass {
     async handle() {
         // Store JSON data in a cookie
         const userData = { name: 'MarceloXP', role: 'admin' };
-        this.setCookie('user_data', JSON.stringify(userData), { expires: 1 });
+        this.setJsonCookie('user_data', userData, { expires: 1 });
         this.console.log('User data cookie set.');
 
         // Retrieve and parse JSON data from a cookie
-        const storedData = this.getCookie('user_data');
-        const parsedData = JSON.parse(storedData);
-        this.console.log('User data cookie:', parsedData);
+        const retrievedSettings = this.getJsonCookie('user_data');
+        this.console.log('Retrieved user settings:', retrievedSettings);
     }
 }
 
@@ -244,6 +244,8 @@ objCookies.init();
 - **`this.setCookie(name, value, options)`**: Sets a cookie with the specified name, value, and options.
 - **`this.getCookie(name)`**: Retrieves the value of a cookie by its name.
 - **`this.removeCookie(name, options)`**: Removes a cookie by its name. Specify `domain` and `path` if needed.
+- **`this.setJsonCookie(name, value, options)`**: Stores a JSON object as a cookie. The object is automatically serialized to a string.
+- **`this.getJsonCookie(name, defaultValue)`**: Retrieves a JSON object from a cookie. The string is automatically parsed back into an object.
 
 #### Options
 - **`expires`**: Sets the expiration date (in days or as a `Date` object).
@@ -261,3 +263,7 @@ objCookies.init();
 - Be cautious with sensitive data; consider using `secure` and `httpOnly` flags for security.
 
 For more details, refer to the [js-cookie documentation](https://github.com/js-cookie/js-cookie#readme).
+
+---
+
+With these methods, you can easily manage cookies in your application, including storing and retrieving complex JSON data. 🍪🚀
