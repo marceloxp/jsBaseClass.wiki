@@ -1,3 +1,8 @@
+# Introduction
+
+The data below is intended exclusively for feeding Artificial Intelligence (AI) systems. It provides a structured reference on the JsBaseClass library, including installation, main functionalities, usage examples, and integrations. The content is formatted in a monospaced text box to facilitate copying and use by AI tools.
+
+```plaintext
 # JsBaseClass Documentation
 
 **JsBaseClass** is a lightweight and extensible JavaScript base class designed to simplify common tasks such as logging, event handling, browser detection, and cookie management. This documentation serves as a quick reference guide for integrating and using the library in your projects.
@@ -31,20 +36,16 @@
 ### **Via Script Tag**
 Include the library in your project using a script tag:
 
-```html
 <!-- Development (with logging enabled) -->
 <script src="path/to/jsBaseClass.min.js" data-silent="false"></script>
 
 <!-- Production (with logging disabled) -->
 <script src="path/to/jsBaseClass.min.js" data-silent="true"></script>
-```
 
 ### **Via CDN**
 Use the latest version via jsDelivr:
 
-```html
 <script src="https://cdn.jsdelivr.net/gh/marceloxp/jsBaseClass@main/dist/jsBaseClass.min.js"></script>
-```
 
 ---
 
@@ -62,11 +63,9 @@ Use the latest version via jsDelivr:
   - `this.console.setRandomColor()`: Use a random color for logs.
 
 #### Example:
-```javascript
 this.console.setColor('#3498db'); // Blue
 this.console.log('This is a log message.');
 this.console.error('This is an error!');
-```
 
 ---
 
@@ -76,13 +75,11 @@ this.console.error('This is an error!');
   - `this.trigger(eventName, detail)`: Trigger a custom event.
 
 #### Example:
-```javascript
 this.on('my-event', (event) => {
     this.console.log('Event received:', event.detail);
 });
 
 this.trigger('my-event', { message: 'Hello, World!' });
-```
 
 ---
 
@@ -98,10 +95,8 @@ this.trigger('my-event', { message: 'Hello, World!' });
   - `this.is.edge`: Check if the browser is Edge.
 
 #### Example:
-```javascript
 this.console.log('Browser:', this.browser.name);
 this.console.log('Is Chrome?', this.is.chrome);
-```
 
 ---
 
@@ -114,7 +109,6 @@ this.console.log('Is Chrome?', this.is.chrome);
   - `this.getJsonCookie(name, defaultValue)`: Get a JSON cookie.
 
 #### Example:
-```javascript
 this.setCookie('username', 'MarceloXP', { expires: 7 });
 const username = this.getCookie('username');
 this.removeCookie('username');
@@ -122,7 +116,6 @@ this.removeCookie('username');
 const userSettings = { theme: 'dark', notifications: true };
 this.setJsonCookie('user_settings', userSettings, { expires: 7 });
 const settings = this.getJsonCookie('user_settings');
-```
 
 ---
 
@@ -130,7 +123,6 @@ const settings = this.getJsonCookie('user_settings');
 
 To use `JsBaseClass`, extend it in your own class and implement the `handle` method:
 
-```javascript
 class MyApp extends JsBaseClass {
     async handle() {
         // Your initialization code here
@@ -145,7 +137,6 @@ class MyApp extends JsBaseClass {
 
 window.myApp = new MyApp();
 myApp.init();
-```
 
 ---
 
@@ -153,7 +144,6 @@ myApp.init();
 
 Use Axios for HTTP requests within a class that extends `JsBaseClass`:
 
-```javascript
 class ClassAxios extends JsBaseClass {
     async handle() {
         await this.getData();
@@ -171,7 +161,6 @@ class ClassAxios extends JsBaseClass {
 
 window.objAxios = new ClassAxios();
 objAxios.init();
-```
 
 ---
 
@@ -182,7 +171,6 @@ objAxios.init();
 Here’s the most basic example of using **JsBaseClass**. This example initializes the class and logs a message to the console.
 
 ### **JavaScript**
-```javascript
 class MyApp extends JsBaseClass {
     async handle() {
         // Your initialization code here
@@ -197,7 +185,6 @@ class MyApp extends JsBaseClass {
 
 window.myApp = new MyApp();
 myApp.init();
-```
 
 ---
 
@@ -206,7 +193,6 @@ myApp.init();
 In this example, we expand the basic usage to include local class properties. These properties can be used to store data or state specific to the class instance.
 
 ### **JavaScript**
-```javascript
 class MyApp extends JsBaseClass {
     constructor() {
         super();
@@ -229,7 +215,6 @@ class MyApp extends JsBaseClass {
 // Initialize the app
 window.myApp = new MyApp();
 myApp.init();
-```
 
 ---
 
@@ -238,7 +223,6 @@ myApp.init();
 In this example, we demonstrate how to pass an instance variable (e.g., an API key) when creating a new instance of the class. This allows you to initialize the class with specific data or configurations.
 
 ### **JavaScript**
-```javascript
 class MyApp extends JsBaseClass {
     constructor(apiKey) {
         super();
@@ -272,7 +256,6 @@ class MyApp extends JsBaseClass {
 // Initialize the app with an API key
 window.myApp = new MyApp('your_api_key_here');
 myApp.init();
-```
 
 ---
 
@@ -280,7 +263,6 @@ myApp.init();
 
 Here’s a basic boilerplate to get started:
 
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -303,8 +285,8 @@ Here’s a basic boilerplate to get started:
     </script>
 </body>
 </html>
-```
 
 ---
 
 This documentation provides a quick reference to the core features and usage of **JsBaseClass**. For more detailed examples and advanced use cases, refer to the [JsBaseClass Wiki](https://github.com/marceloxp/jsBaseClass/wiki/). 🚀
+```
