@@ -199,15 +199,6 @@ window.myApp = new MyApp();
 myApp.init();
 ```
 
-### **Explanation**
-- **`handle` Method**: This is the main entry point for your class. It runs as soon as the class is instantiated and `init` is called. Use this method for initialization code that doesn’t depend on the DOM being fully loaded.
-  
-- **`onDomContentLoaded` Method**: This method is automatically triggered when the `DOMContentLoaded` event fires, meaning the DOM is fully loaded and ready for manipulation. Use this method for code that depends on the DOM, such as selecting elements or binding events.
-
-- **`this.console`**: The built-in logging system provides color-coded logs for better readability, making it easier to debug and track the flow of your application.
-
-- **Initialization**: The class is instantiated and initialized using `window.myApp = new MyApp(); myApp.init();`. This ensures that both the `handle` and `onDomContentLoaded` methods are properly set up and executed at the right time.
-
 ---
 
 ### **2. Local Class Properties**
@@ -239,30 +230,6 @@ class MyApp extends JsBaseClass {
 window.myApp = new MyApp();
 myApp.init();
 ```
-
-### **Explanation**
-- **Local Properties**: The `counter` property are defined in the constructor and can be accessed throughout the class.
-- **Methods**: The `incrementCounter` method demonstrate how to modify local properties.
-- **Logging**: The `this.console` object is used to log property values and track changes.
-
----
-
-### **Output in Console**
-
-For the second example, the console output will look like this:
-
-```plaintext
-Initial Counter: 0
-Counter incremented to: 1
-```
-
----
-
-### **Why Use Local Properties?**
-
-- **Encapsulation**: Local properties keep your data and logic contained within the class, promoting clean and modular code.
-- **Reusability**: Methods that operate on local properties can be reused across different parts of your application.
-- **State Management**: Local properties are ideal for managing state within a class instance.
 
 ---
 
@@ -307,31 +274,6 @@ window.myApp = new MyApp('your_api_key_here');
 myApp.init();
 ```
 
-### **Explanation**
-- **Instance Variable (`apiKey`)**: The `apiKey` is passed to the constructor when the class is instantiated. This allows you to configure the class with specific data (e.g., an API key) at runtime.
-- **Usage in Methods**: The `apiKey` is stored as a local property (`this.apiKey`) and can be used throughout the class, such as in the `fetchData` method to authenticate API requests.
-- **Initialization**: The class is instantiated with `window.myApp = new MyApp('your_api_key_here');`, passing the API key as an argument.
-
----
-
-### **Output in Console**
-
-For this example, the console output will look like this:
-
-```plaintext
-API Key: your_api_key_here
-Fetching data...
-Data fetched: { ... }
-```
-
----
-
-### **Why Use Instance Variables?**
-
-- **Flexibility**: Instance variables allow you to configure the class with specific data or settings when it’s created.
-- **Encapsulation**: By passing data through the constructor, you keep the class self-contained and avoid relying on global variables.
-- **Reusability**: The same class can be reused with different configurations by passing different values to the constructor.
-
 ---
 
 ## **Boilerplate**
@@ -362,16 +304,6 @@ Here’s a basic boilerplate to get started:
 </body>
 </html>
 ```
-
----
-
-## **License**
-**JsBaseClass** is licensed under the MIT License.
-
----
-
-## **Contributing**
-Contributions are welcome! Open an issue or submit a pull request on the [GitHub repository](https://github.com/marceloxp/jsBaseClass).
 
 ---
 
