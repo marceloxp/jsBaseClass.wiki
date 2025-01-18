@@ -289,4 +289,8 @@ Here’s a basic boilerplate to get started:
 ---
 
 This documentation provides a quick reference to the core features and usage of **JsBaseClass**. For more detailed examples and advanced use cases, refer to the [JsBaseClass Wiki](https://github.com/marceloxp/jsBaseClass/wiki/). 🚀
+
+---
+
+This document serves as a foundational reference for understanding **JsBaseClass**. Your task is to acknowledge that you have comprehended the core functionality and basic usage of the library. Further instructions will be provided as needed.
 ```
