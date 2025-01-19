@@ -7,47 +7,17 @@ The data below is intended exclusively for feeding Artificial Intelligence (AI) 
 
 **JsBaseClass** is a lightweight and extensible JavaScript base class designed to simplify common tasks such as logging, event handling, browser detection, and cookie management. This documentation serves as a quick reference guide for integrating and using the library in your projects.
 
----
-
-## **Table of Contents**
-
-1. [Installation](#installation)
-   - [Via Script Tag](#via-script-tag)
-   - [Via CDN](#via-cdn)
-2. [Core Features](#core-features)
-   - [Custom Console Logging](#1-custom-console-logging)
-   - [Event Handling](#2-event-handling)
-   - [Browser Detection](#3-browser-detection)
-   - [Cookie Management](#4-cookie-management)
-3. [Extending JsBaseClass](#extending-jsbaseclass)
-4. [Axios Integration](#axios-integration)
-5. [Basic Usage](#basic-usage)
-   - [Minimal Example](#1-minimal-example)
-   - [Local Class Properties](#2-local-class-properties)
-   - [Example with Instance Variables](#3-example-with-instance-variables)
-6. [Boilerplate](#boilerplate)
-7. [License](#license)
-8. [Contributing](#contributing)
-
----
-
 ## **Installation**
 
 ### **Via Script Tag**
 Include the library in your project using a script tag:
 
-<!-- Development (with logging enabled) -->
-<script src="path/to/jsBaseClass.min.js" data-silent="false"></script>
-
-<!-- Production (with logging disabled) -->
-<script src="path/to/jsBaseClass.min.js" data-silent="true"></script>
+<script src="path/to/jsBaseClass.min.js"></script>
 
 ### **Via CDN**
 Use the latest version via jsDelivr:
 
 <script src="https://cdn.jsdelivr.net/gh/marceloxp/jsBaseClass@main/dist/jsBaseClass.min.js"></script>
-
----
 
 ## **Core Features**
 
@@ -58,16 +28,6 @@ Use the latest version via jsDelivr:
   - `this.console.warn(message)`: Warning log.
   - `this.console.error(message)`: Error log.
   - `this.console.trace(message)`: Trace log.
-- **Customization**:
-  - `this.console.setColor(color)`: Set a custom color for logs.
-  - `this.console.setRandomColor()`: Use a random color for logs.
-
-#### Example:
-this.console.setColor('#3498db'); // Blue
-this.console.log('This is a log message.');
-this.console.error('This is an error!');
-
----
 
 ### **2. Event Handling**
 - **Methods**:
@@ -81,8 +41,6 @@ this.on('my-event', (event) => {
 
 this.trigger('my-event', { message: 'Hello, World!' });
 
----
-
 ### **3. Browser Detection**
 - **Properties**:
   - `this.browser.name`: Browser name (e.g., Chrome, Firefox).
@@ -93,12 +51,6 @@ this.trigger('my-event', { message: 'Hello, World!' });
   - `this.is.safari`: Check if the browser is Safari.
   - `this.is.ie`: Check if the browser is Internet Explorer.
   - `this.is.edge`: Check if the browser is Edge.
-
-#### Example:
-this.console.log('Browser:', this.browser.name);
-this.console.log('Is Chrome?', this.is.chrome);
-
----
 
 ### **4. Cookie Management**
 - **Methods**:
@@ -116,8 +68,6 @@ this.removeCookie('username');
 const userSettings = { theme: 'dark', notifications: true };
 this.setJsonCookie('user_settings', userSettings, { expires: 7 });
 const settings = this.getJsonCookie('user_settings');
-
----
 
 ## **Extending JsBaseClass**
 
@@ -138,7 +88,22 @@ class MyApp extends JsBaseClass {
 window.myApp = new MyApp();
 myApp.init();
 
----
+- **`handle` Method**: This is the main entry point for your class. It runs as soon as the class is instantiated and `init` is called. Use this method for initialization code that doesn’t depend on the DOM being fully loaded.
+- **`onDomContentLoaded` Method**: This method is automatically triggered when the `DOMContentLoaded` event fires, meaning the DOM is fully loaded and ready for manipulation. Use this method for code that depends on the DOM, such as selecting elements or binding events.
+
+## **Listen to DOM events**
+
+class MyApp extends JsBaseClass {
+    async onDomContentLoaded() {
+        // On DOM content loaded (page load)
+        document.getElementById('my-button').addEventListener('click', () => {
+            this.console.log('Button clicked!');
+        })
+    }
+}
+
+window.myApp = new MyApp();
+myApp.init();
 
 ## **Axios Integration**
 
@@ -162,8 +127,6 @@ class ClassAxios extends JsBaseClass {
 window.objAxios = new ClassAxios();
 objAxios.init();
 
----
-
 ## **Basic Usage**
 
 ### **1. Minimal Example**
@@ -185,8 +148,6 @@ class MyApp extends JsBaseClass {
 
 window.myApp = new MyApp();
 myApp.init();
-
----
 
 ### **2. Local Class Properties**
 
@@ -215,8 +176,6 @@ class MyApp extends JsBaseClass {
 // Initialize the app
 window.myApp = new MyApp();
 myApp.init();
-
----
 
 ### **3. Example with Instance Variables**
 
@@ -257,11 +216,11 @@ class MyApp extends JsBaseClass {
 window.myApp = new MyApp('your_api_key_here');
 myApp.init();
 
----
-
 ## **Boilerplate**
 
 Here’s a basic boilerplate to get started:
+
+### index.html:
 
 <!DOCTYPE html>
 <html lang="en">
@@ -273,24 +232,24 @@ Here’s a basic boilerplate to get started:
 </head>
 <body>
     <h1>JsBaseClass Example</h1>
-    <script>
-        class MyApp extends JsBaseClass {
-            async handle() {
-                this.console.log('JsBaseClass is working!');
-            }
-        }
-
-        const app = new MyApp();
-        app.init();
-    </script>
+    <script src="main.js"></script>
 </body>
 </html>
 
----
+### main.js:
 
-This documentation provides a quick reference to the core features and usage of **JsBaseClass**. For more detailed examples and advanced use cases, refer to the [JsBaseClass Wiki](https://github.com/marceloxp/jsBaseClass/wiki/). 🚀
+class MyApp extends JsBaseClass {
+    async handle() {
+        this.console.log('JsBaseClass is working!');
+    }
+}
 
----
+const app = new MyApp();
+app.init();
 
-This document serves as a foundational reference for understanding **JsBaseClass**. Your task is to acknowledge that you have comprehended the core functionality and basic usage of the library. Further instructions will be provided as needed.
+For more detailed examples and advanced use cases, refer to the [JsBaseClass Wiki](https://github.com/marceloxp/jsBaseClass/wiki/). 🚀
+
+1 - This document serves as a foundational reference for understanding JsBaseClass;
+2 - Your task is to acknowledge that you have comprehended the core functionality and basic usage of the library;
+3 - Further instructions will be provided as needed;
 ```
