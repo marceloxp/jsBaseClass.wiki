@@ -1,4 +1,4 @@
-### **Brazil Plugin for JsBaseClass**
+## **Introduction**
 
 The **Brazil Plugin** extends the functionality of **JsBaseClass** by adding utility methods specific to Brazil, such as CPF validation. This plugin is designed to simplify common tasks related to Brazilian data formats and regulations.
 
